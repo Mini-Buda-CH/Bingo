@@ -18,7 +18,6 @@ Reglas completas en [docs/requerimientos.md](docs/requerimientos.md) y en el [ma
 - HTML, CSS y JavaScript con módulos nativos. Sin compilación.
 - [PeerJS](https://peerjs.com/) para la conexión P2P y [qrcode](https://www.npmjs.com/package/qrcode) para el QR, cargados desde jsDelivr con el import map de `index.html`.
 - Voz opcional con `speechSynthesis` del navegador.
-- Pruebas con el corredor nativo de Node (`node --test`).
 
 ## Estructura
 
@@ -38,7 +37,7 @@ src/
   proyector/               bola y tablero para el público
   jugador/                 cartones en el celular
   estilos/                 tokens, base y componentes
-docs/                      requerimientos, manual, guía de estilo y auditoría
+docs/                      requerimientos y manual
 ```
 
 ## Licencia
