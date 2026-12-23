@@ -1,8 +1,8 @@
-// Pantalla para el público: bola actual, tablero del 1 al 90 y anuncios de premio
+// Pantalla para el público: sala de espera, bola actual, tablero del 1 al 90 y anuncios de premio
 
 import { buscarJugador } from '../partida/partida.js';
 import { esc, logo, bola, pintar, esqueleto, region, NOMBRE_PREMIO } from '../comun/html.js';
-import { montarLobby } from '../monitor/lobby.js';
+import { listaJugadores } from '../monitor/lobby.js';
 
 // Filas de 10, del 1 al 90
 export function tablero(salidas, clase = '') {
@@ -54,17 +54,45 @@ function final(estado) {
   `;
 }
 
+function sala(raiz, ctx) {
+  const { estado } = ctx;
+
+  esqueleto(raiz, 'proyector-sala', `
+    <main class="proyectar">
+      <header class="marca">
+        ${logo()}
+        <p class="marca-nombre">Bingo</p>
+      </header>
+      <div class="qr" data-region="qr"></div>
+      <section class="proyectar-texto">
+        <h1 class="titulo">Siéntate a la mesa</h1>
+        <p class="cuerpo">Escanea el código o escribe la clave en tu celular.</p>
+        <p class="proyectar-url">${esc(ctx.urlUnirse)}</p>
+        <p class="proyectar-clave">${esc(estado.codigo)}</p>
+        <div data-region="jugadores"></div>
+      </section>
+    </main>
+  `);
+
+  pintar(region(raiz, 'qr'), ctx.qr);
+  pintar(region(raiz, 'jugadores'), listaJugadores(estado));
+}
+
 export function montarProyector(raiz, ctx) {
   const { estado } = ctx;
 
   if (estado.fase === 'lobby') {
-    montarLobby(raiz, ctx);
+    sala(raiz, ctx);
     return;
   }
 
   esqueleto(raiz, 'proyector', `
     <main class="proyector-vista">
-      <header class="barra">${logo()}<p class="clave-mini" data-region="sala"></p></header>
+      <header class="marca">
+        ${logo()}
+        <p class="marca-nombre">Bingo</p>
+        <p class="marca-sala" data-region="sala"></p>
+      </header>
       <section class="proyector-bola" data-region="bola"></section>
       <section class="proyector-tablero" data-region="tablero"></section>
     </main>
@@ -73,7 +101,7 @@ export function montarProyector(raiz, ctx) {
   const actual = estado.salidas.at(-1);
   const premio = estado.fase === 'fin' ? 'Partida terminada' : `En juego: ${NOMBRE_PREMIO[estado.premio]}`;
 
-  pintar(region(raiz, 'sala'), `Sala <strong>${esc(estado.codigo)}</strong>`);
+  pintar(region(raiz, 'sala'), `Sala ${esc(estado.codigo)}`);
   const comprobando = estado.ventana ? `<p class="pastilla">Comprobando ${NOMBRE_PREMIO[estado.ventana.premio].toLowerCase()}</p>` : '';
 
   // El anuncio de premio ocupa el lugar de la bola

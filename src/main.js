@@ -425,7 +425,6 @@ function pintarTodo() {
     ahora: ahora(),
     voz: app.voz,
     marcas: app.marcas,
-    soloVer: app.rol === 'proyector',
   };
 
   if (app.rol === 'jugador') {
